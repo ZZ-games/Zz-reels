@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "slug": "the-sleepover",
+    "part": 1,
+    "series": "The Sleepover",
+    "url": "https://zz-games.github.io/Zz-reels/media/the-sleepover/part1.mp4",
+    "path": "media/the-sleepover/part1.mp4",
+    "caption": "The Sleepover. Part 1. Theo texted me \"don't look at the window\"… but Theo's been asleep for an hour. Wake Theo or run to his parents? Comment A or B 👇 Part 2 tomorrow. ⚠️fiction #pov #story #horror #animation #whatwouldyoudo",
+    "choice": {
+      "question": "Wake Theo, or run to his parents?",
+      "say": "Do I wake Theo... or run to his parents? Comment A or B. Part 2 tomorrow.",
+      "a": "Wake Theo",
+      "a_note": "he knows something",
+      "b": "Get parents",
+      "b_note": "someone's breathing in there",
+      "seconds": 5
+    },
+    "status": "ready",
+    "rendered": 1796578410
+  }
+]
