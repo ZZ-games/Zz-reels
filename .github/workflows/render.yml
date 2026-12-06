@@ -1,0 +1,60 @@
+name: Render episodes
+# Free render farm: every push that adds/changes an episode renders it here (public repos get free minutes),
+# so the writing agent (Freebuff) never spends its session time waiting on Blender.
+on:
+  push:
+    paths: ["series/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: System packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 >/dev/null
+      - name: Cache voices, fonts, pip
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.zz-reels
+            ~/.cache/pip
+          key: zz-reels-v2
+      - name: Setup kit
+        run: bash kit/setup.sh
+      - name: Render episodes that have no video yet
+        run: |
+          set -e
+          mkdir -p media
+          [ -f media/queue.json ] || echo "[]" > media/queue.json
+          for ep in $(ls series/*/p*/episode.json | sort -V); do
+            d=$(dirname "$ep"); slug=$(basename "$(dirname "$d")"); n=$(python3 -c "import json;print(json.load(open('$ep'))['part'])")
+            out="media/$slug/part$n.mp4"
+            if [ -f "$out" ] && [ "$out" -nt "$ep" ]; then continue; fi
+            echo "::group::$slug part $n"
+            if ! python3 tools/validate.py "$d"; then echo "::error::validation failed for $d"; echo "::endgroup::"; continue; fi
+            mkdir -p "media/$slug"
+            python3 -W ignore kit/render.py "$ep" --out "$out" 2>&1 | grep -v -i "phoneme\|warning" || true
+            if [ -f "$out" ]; then
+              python3 tools/post_queue.py add "$slug" "$n" "$out" "$ep"
+            else
+              echo "::error::render failed for $d"
+            fi
+            echo "::endgroup::"
+          done
+      - name: Commit videos
+        run: |
+          git config user.name "zz-reels-bot"; git config user.email "bot@users.noreply.github.com"
+          git add media
+          git diff --cached --quiet || (git commit -m "render: new episodes [skip ci]" && git push)

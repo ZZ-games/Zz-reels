@@ -1,0 +1,289 @@
+{
+  "series": "The Sleepover",
+  "part": 1,
+  "genre": "horror",
+  "hook_text": "PART 1",
+  "narrator": "noah",
+  "cast": {
+    "noah": {
+      "engine": "kokoro",
+      "voice": "am_puck",
+      "speed": 1.1
+    },
+    "theo": {
+      "engine": "kokoro",
+      "voice": "am_fenrir",
+      "speed": 0.95,
+      "fx": "whisper",
+      "gain": 0.85
+    }
+  },
+  "palette": {
+    "accent": "#e3262e",
+    "highlight": "#ffd400",
+    "dialogue": "#8fe6ff",
+    "emphasis": "#ff4a3d",
+    "option_a": "#e3262e",
+    "option_b": "#1d6fe0",
+    "vignette": 0.7,
+    "grain": 6
+  },
+  "music": {
+    "key": "D"
+  },
+  "amb": "room",
+  "cold_open": {
+    "shot": 8,
+    "seconds": 0.9
+  },
+  "shots": [
+    {
+      "scene": "shots/02.py",
+      "camera": "push_in",
+      "tension": 0.45,
+      "sfx": [
+        "buzz"
+      ],
+      "hud": "11:59 PM",
+      "caption_y": 0.66,
+      "lines": [
+        {
+          "say": "11:59. A text from Theo.",
+          "pause": 0.35
+        },
+        {
+          "say": "*Don't* look at the *window.*",
+          "speed": 0.95
+        }
+      ]
+    },
+    {
+      "scene": "shots/03.py",
+      "camera": "slow_push",
+      "tension": 0.5,
+      "punch_at": 2.6,
+      "lines": [
+        {
+          "say": "Problem is... Theo's been asleep for an hour.",
+          "pause": 0.3
+        },
+        {
+          "say": "He's right next to me.",
+          "pause": 0.35
+        },
+        "So who's holding his *phone?*"
+      ]
+    },
+    {
+      "scene": "shots/01.py",
+      "camera": "drift",
+      "tension": 0.45,
+      "lines": [
+        "Everyone at the sleepover is out cold. The TV's the only light."
+      ]
+    },
+    {
+      "scene": "shots/04a.py",
+      "camera": "slow_push",
+      "tension": 0.6,
+      "silence": true,
+      "amb": "night",
+      "beat": 0.4,
+      "lines": [
+        {
+          "say": "It's a prank. It has to be.",
+          "pause": 0.35
+        },
+        "I look anyway."
+      ]
+    },
+    {
+      "scene": "shots/04.py",
+      "camera": "crash_zoom",
+      "fx": [
+        "shake"
+      ],
+      "flash": true,
+      "tension": 0.85,
+      "amb": "night",
+      "sfx": [
+        "stinger"
+      ],
+      "lines": [
+        {
+          "say": "Someone's standing under the *street lamp.*",
+          "pause": 0.3
+        },
+        "Not moving. Just... *watching* the house."
+      ]
+    },
+    {
+      "scene": "shots/02d.py",
+      "camera": "push_in",
+      "tension": 0.7,
+      "sfx": [
+        "buzz"
+      ],
+      "hud": "12:00 AM",
+      "caption_y": 0.66,
+      "lines": [
+        {
+          "say": "Then my screen lights up.",
+          "pause": 0.3
+        },
+        "Theo is *typing.*"
+      ]
+    },
+    {
+      "scene": "shots/02c.py",
+      "camera": "push_in",
+      "tension": 0.75,
+      "caption_y": 0.7,
+      "lines": [
+        {
+          "say": "Three words.",
+          "pause": 0.3
+        },
+        {
+          "say": "It can see your screen.",
+          "speed": 0.95
+        }
+      ]
+    },
+    {
+      "black": true,
+      "tension": 0.8,
+      "silence": true,
+      "beat": 0.3,
+      "sfx": [
+        {
+          "name": "breath",
+          "at": 1.6
+        },
+        {
+          "name": "tap",
+          "at": 3.4
+        }
+      ],
+      "lines": [
+        {
+          "say": "So I turn it off.",
+          "pause": 1.0
+        },
+        {
+          "say": "And in the dark...",
+          "pause": 0.35
+        },
+        "I hear *tapping.*"
+      ],
+      "hold": 0.4
+    },
+    {
+      "scene": "shots/06.py",
+      "camera": "crash_zoom",
+      "fx": [
+        "shake",
+        "breathe"
+      ],
+      "flash": true,
+      "tension": 1.0,
+      "amb": "night",
+      "hud": "12:01 AM",
+      "sfx": [
+        "stinger"
+      ],
+      "lines": [
+        {
+          "say": "It's right outside the *glass.*",
+          "pause": 0.3
+        },
+        "Right behind the curtain."
+      ]
+    },
+    {
+      "scene": "shots/05.py",
+      "camera": "push_in",
+      "tension": 0.7,
+      "amb": "hum",
+      "anim": {
+        "frames": 8,
+        "fps": 4,
+        "at": 0.4
+      },
+      "sfx": [
+        "footsteps",
+        {
+          "name": "creak",
+          "at": 0.9
+        },
+        {
+          "name": "breath",
+          "at": 3.2
+        }
+      ],
+      "lines": [
+        "I run for the hallway. Theo's parents' door is open... just a crack.",
+        {
+          "say": "And someone in there is *breathing.*",
+          "pause_before": 0.3
+        }
+      ]
+    },
+    {
+      "scene": "shots/04a.py",
+      "camera": "slow_push",
+      "tension": 0.85,
+      "silence": true,
+      "amb": "night",
+      "fx": [
+        "dark"
+      ],
+      "beat": 0.3,
+      "lines": [
+        {
+          "say": "I look back at the window.",
+          "pause": 0.35
+        },
+        "It's *empty.*",
+        {
+          "say": "It's not outside anymore.",
+          "pause_before": 0.3
+        }
+      ]
+    },
+    {
+      "scene": "shots/03c.py",
+      "camera": "slow_push",
+      "tension": 0.9,
+      "silence": true,
+      "beat": 0.4,
+      "fx": [
+        "dark"
+      ],
+      "hud": "12:02 AM",
+      "lines": [
+        {
+          "say": "Noah... don't let him in.",
+          "who": "theo",
+          "pause": 0.35
+        },
+        {
+          "say": "Theo's talking in his sleep.",
+          "pause": 0.35
+        },
+        "...Isn't he?"
+      ]
+    }
+  ],
+  "choice": {
+    "question": "Wake Theo, or run to his parents?",
+    "say": "Do I wake Theo... or run to his parents? Comment A or B. Part 2 tomorrow.",
+    "a": "Wake Theo",
+    "a_note": "he knows something",
+    "b": "Get parents",
+    "b_note": "someone's breathing in there",
+    "seconds": 5
+  },
+  "caption": "The Sleepover. Part 1. Theo texted me \"don't look at the window\"… but Theo's been asleep for an hour. Wake Theo or run to his parents? Comment A or B 👇 Part 2 tomorrow. ⚠️fiction #pov #story #horror #animation #whatwouldyoudo",
+  "title_shot": 1
+}

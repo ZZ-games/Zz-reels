@@ -1,0 +1,16 @@
+from chars import *
+reset(sky="#0b0f20", ambient=0.2)
+box((3, 3, 0.05), (0, 2, 0), "#3f8a4a", bevel=0)
+g = empty((0, 1.0, 1.0)); g.rotation_euler = (math.radians(70), 0, math.radians(-4))
+box((0.62, 1.15, 0.06), (0, 0, 0), "#1d1f22", parent=g, bevel=0.03)
+plane((0.54, 1.0), (0, 0, 0.031), "#16233a", kind="emit", emit=1.0, parent=g)
+text("23:59", (0, 0.25, 0.037), 0.16, "#ffffff", rot=(0, 0, 0), parent=g, font="Montserrat", kind="emit", emit=1.2)
+box((0.5, 0.17, 0.002), (0, -0.05, 0.034), "#e8edf2", kind="emit", emit=1.0, parent=g)
+text("Theo", (-0.12, -0.02, 0.037), 0.05, "#111111", rot=(0, 0, 0), parent=g, font="Montserrat")
+text("1 new message", (0.0, -0.09, 0.037), 0.035, "#555555", rot=(0, 0, 0), parent=g, font="Montserrat")
+for sx in (-1, 1):
+    ball(0.13, (sx * 0.36, 0.86, 0.75), YOU_SKIN, scale=(0.8, 0.9, 1.4))
+    limb((sx * 0.4, 0.6, 0.35), (sx * 0.37, 0.85, 0.7), 0.12, YOU_SLEEVE)
+point_light((0, 0.6, 1.4), "#9fb8ff", 30)
+cam((0, 0.05, 1.45), (0, 1.0, 0.95), lens=22)
+render()
