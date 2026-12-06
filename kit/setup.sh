@@ -5,7 +5,7 @@
 set -e
 V="${ZZ_VOICE_DIR:-$HOME/.zz-reels/voices}"; F="${ZZ_FONT_DIR:-$HOME/.zz-reels/fonts}"
 mkdir -p "$V" "$F"
-pip install -q --break-system-packages kokoro-onnx soundfile piper-tts resvg-py numpy pillow bpy 2>/dev/null || pip install -q kokoro-onnx soundfile piper-tts resvg-py numpy pillow bpy
+pip install -q --break-system-packages kokoro-onnx soundfile scipy edge-tts piper-tts resvg-py numpy pillow bpy 2>/dev/null || pip install -q kokoro-onnx soundfile scipy edge-tts piper-tts resvg-py numpy pillow bpy
 command -v ffmpeg >/dev/null || { echo "ffmpeg missing: install it (apt/brew) or pip install imageio-ffmpeg"; exit 1; }
 
 # Kokoro (main voices: natural, expressive, free; ~350 MB from GitHub releases)
